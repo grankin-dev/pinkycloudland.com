@@ -953,3 +953,126 @@ main {
     padding: 0.65rem 0.75rem;
   }
 }
+
+/* Characters Page */
+.character-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.character-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-cream);
+  border: 2.5px solid var(--border-comic);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.15s ease;
+}
+
+.character-card:not(.character-locked):hover {
+  transform: translateY(-3px);
+}
+
+.character-card-img {
+  background: #FFF9F0;
+  border-bottom: 2px solid var(--border-comic);
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.character-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+
+.character-card-body {
+  padding: 0.85rem 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.character-card-body h2 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.character-bio {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+.character-debut {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.3rem 0.72rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--border-comic);
+  background: var(--pink-pill);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 900;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.character-debut:hover {
+  background: var(--pink-btn);
+  transform: translateY(-1px);
+}
+
+/* Locked characters: greyed out until they debut in a published strip.
+   To unlock a character, remove the "character-locked" class and add their bio + debut link. */
+.character-card.character-locked {
+  background: #FAF5F7;
+  border-color: var(--border-soft);
+  box-shadow: 0 4px 0 rgba(90, 62, 54, 0.06);
+}
+
+.character-card.character-locked .character-card-img {
+  border-bottom-color: var(--border-soft);
+  background: #F5F1F3;
+}
+
+.character-card.character-locked .character-card-img img {
+  filter: grayscale(100%) opacity(0.55);
+}
+
+.character-card.character-locked .character-card-body {
+  padding: 0.75rem 0.9rem 0.85rem;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+}
+
+.character-card.character-locked .character-card-body h2 {
+  color: var(--ink-muted);
+  font-size: 0.98rem;
+}
+
+@media (min-width: 620px) {
+  .character-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+}
+
+@media (min-width: 920px) {
+  .character-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
