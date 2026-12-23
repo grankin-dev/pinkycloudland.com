@@ -92,6 +92,21 @@
       </nav>
     </div>
   </header>
+  <!-- Homepage logo banner with tagline, and theme tune control -->
+  <div class="site-banner">
+    <div class="container">
+      <picture class="site-banner-pic">
+        <source media="(max-width: 700px)" type="image/webp" srcset="assets/banner/banner-pinky-cloud-land-tagline-mobile.webp" width="1600" height="608">
+        <source media="(max-width: 700px)" srcset="assets/banner/banner-pinky-cloud-land-tagline-mobile.jpg" width="1600" height="608">
+        <source type="image/webp" srcset="assets/banner/banner-pinky-cloud-land-tagline.webp" width="1600" height="450">
+        <img src="assets/banner/banner-pinky-cloud-land-tagline.jpg" width="1600" height="450" alt="Pinky Cloud Land: Wibbi the pink cloud waving beside the pinky cloud land lettering, …where all news is good news™" fetchpriority="high" decoding="async">
+      </picture>
+      <div class="theme-row">
+        <button type="button" class="theme-btn" id="pcl-theme-btn" hidden aria-pressed="false" aria-label="play the Pinky Cloud Land theme tune">♪ play theme</button>
+        <audio id="pcl-theme" preload="auto" src="assets/audio/pinky-cloud-land-theme.mp3"></audio>
+      </div>
+    </div>
+  </div>
   <main id="main">
     <section class="hero">
       <div class="container">
@@ -148,11 +163,12 @@
 
     <section class="section" aria-label="shop and newsletter">
       <div class="container">
-        <div class="split-grid">
+        <span id="shop" class="anchor-alias" aria-hidden="true"></span>
+        <div class="signup-single">
           <div class="card card-pink" id="newsletter">
   <span class="badge badge-pink">cloud mail</span>
   <h2 style="margin:0.65rem 0 0.35rem;font-size:1.35rem;font-weight:900;">get wibbi's cloud mail</h2>
-  <p style="margin:0;color:var(--ink-soft);font-weight:700;">tiny new strips, free wallpaper drops, and first dibs when the pinky cloud land shop opens. zero spam, only soft joy.</p>
+  <p style="margin:0;color:var(--ink-soft);font-weight:700;">pop in your email for wibbi's newsletter, free phone wallpapers, and the very first news when the pinky cloud land shop opens. zero spam, only soft joy.</p>
   <form class="email-form" data-email-form novalidate>
     <div class="email-form-row">
       <label class="skip-link" for="email-2625">email address</label>
@@ -162,15 +178,6 @@
     <p class="form-note">unsubscribe anytime in one click · read our <a href="privacy.html">privacy policy</a>.</p>
     <p class="form-status" data-form-status role="status" aria-live="polite"></p>
   </form>
-</div>
-          <div class="card card-sky" id="shop">
-  <span class="badge badge-sky">ko-fi shop · opening soon</span>
-  <h2 style="margin:0.65rem 0 0.35rem;font-size:1.35rem;font-weight:900;">wallpapers, stickers &amp; cosy goodies</h2>
-  <p style="margin:0 0 1rem;color:var(--ink-soft);font-weight:700;">our first pinky cloud land digital wallpaper pack and tiny merch drops (uk &amp; us first) are floating into ko-fi very soon.</p>
-  <div class="btn-row">
-    <a class="btn btn-soft" data-kofi-link href="#newsletter" aria-label="ko-fi shop opening soon">ko-fi shop opening soon</a>
-    <a class="btn btn-cream" href="#newsletter">notify me first</a>
-  </div>
 </div>
         </div>
       </div>
@@ -331,6 +338,7 @@
       </div>
     </div>
   </footer>
-  <script src="site.js" defer><\/script>
+  <script src="theme.js" defer></script>
+  <script src="site.js" defer></script>
 </body>
 </html>

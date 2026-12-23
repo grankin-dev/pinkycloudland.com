@@ -500,6 +500,36 @@ main {
 }
 
 /* Two-column utility (Shop + Newsletter) */
+.signup-single {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* scroll-margin-top keeps the card clear of the sticky header, which grows taller on narrow screens */
+.anchor-alias {
+  display: block;
+  height: 0;
+  scroll-margin-top: 6rem;
+}
+
+#newsletter {
+  scroll-margin-top: 6rem;
+}
+
+@media (max-width: 699px) {
+  .anchor-alias,
+  #newsletter {
+    scroll-margin-top: 8rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .anchor-alias,
+  #newsletter {
+    scroll-margin-top: 9.75rem;
+  }
+}
+
 .split-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -1074,5 +1104,66 @@ main {
 @media (min-width: 920px) {
   .character-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Homepage logo banner and theme tune button (separate block) */
+.site-banner {
+  padding: 0.9rem 0 0;
+}
+.site-banner-pic {
+  display: block;
+}
+.site-banner-pic img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1600 / 450;
+  object-fit: cover;
+  border: 3px solid var(--border-comic);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  background: var(--bg-pink-soft);
+}
+.theme-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.45rem;
+}
+.theme-btn {
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ink);
+  background: var(--bg-cream);
+  border: 2px solid var(--border-comic);
+  border-radius: 999px;
+  padding: 0.22rem 0.75rem;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--border-comic);
+  line-height: 1.4;
+}
+.theme-btn:hover {
+  background: var(--pink-pill);
+}
+.theme-btn:focus-visible {
+  outline: 3px solid #895943;
+  outline-offset: 2px;
+}
+.theme-btn[aria-pressed="true"] {
+  background: var(--pink-btn);
+}
+main#main > .hero:first-child {
+  padding-top: 1rem;
+}
+@media (max-width: 700px) {
+  .site-banner {
+    padding-top: 0.7rem;
+  }
+  .site-banner-pic img {
+    aspect-ratio: 1600 / 608;
+  }
+  .theme-btn {
+    font-size: 0.78rem;
   }
 }
