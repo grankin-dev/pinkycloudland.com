@@ -6,8 +6,16 @@
     <description>Welcome to Pinky Cloud Land: cosy 4-panel kawaii comic strips from Wibbi the pink cloud, digital wallpapers, and soft everyday joy.</description>
     <language>en-gb</language>
     <copyright>Copyright Pinky Cloud Land 2026</copyright>
-    <lastBuildDate>Thu, 24 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://pinkycloudland.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>strip #12: happy present morning</title>
+      <link>https://pinkycloudland.com/strips/12/</link>
+      <guid isPermaLink="true">https://pinkycloudland.com/strips/12/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>merry christmas from pinky cloud land!! wibbi says hugs always come before unwrapping, and a present inside a present means twice the hugs!! wishing you the cosiest, happiest christmas morning. © pinky cloud land</description>
+      <enclosure url="https://pinkycloudland.com/assets/strips/strip-12.jpg" length="269141" type="image/jpeg"/>
+    </item>
     <item>
       <title>strip #11: sneaky peek night</title>
       <link>https://pinkycloudland.com/strips/11/</link>
