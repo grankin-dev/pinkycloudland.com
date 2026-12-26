@@ -771,7 +771,7 @@ main {
 
 .hi-socials {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 0.65rem;
 }
 
@@ -1166,4 +1166,271 @@ main#main > .hero:first-child {
   .theme-btn {
     font-size: 0.78rem;
   }
+}
+
+/* ---- 3D rotating friends banner (replaces the cloud mail sign-up box) ----
+   wibbi floats in the middle; the seven friends circle around in a tilted 3D orbit,
+   passing behind wibbi (higher, smaller, softer) and in front (lower, larger).
+   Each friend counter-turns so it always faces you.
+   One orbit only, in a real preserve-3d stage: wibbi stands at the centre (z = 0),
+   so friends on the near half of the orbit are drawn in front of wibbi and friends
+   on the far half behind wibbi, sorted by true depth. The orbit is tilted so the
+   near half is the LOW half: low = near = larger = on top, high = far = smaller = behind.
+   No overflow/filter/opacity/clip on the preserve-3d elements. */
+.pcl-orbit {
+  --u: 1px;             /* size unit: everything scales from this */
+  --fw: 124;            /* friend box width, in units */
+  --fh: 124;            /* friend box height, in units */
+  --rx: 326;            /* orbit radius left-right, in units */
+  --oy: 0;              /* orbit centre offset from wibbi's centre, in units */
+  --tilt: 12deg;        /* orbit tilt */
+  --dur: 20s;           /* one full turn */
+  --scene-w: 940;
+  --scene-h: 404;
+  --cy: 206;            /* orbit centre, from top of scene */
+  --ww: 292;            /* wibbi width */
+  --wy: -30;            /* wibbi offset from orbit centre */
+  position: relative;
+  max-width: 940px;
+  margin: 0 auto;
+  font-size: 16px;
+  container-type: inline-size;
+}
+.pcl-orbit-strip { max-width: 100%; }
+
+.pcl-orbit-card {
+  position: relative;
+  background: linear-gradient(180deg, #FFF1F7 0%, #FFE8F1 55%, #F3EEFF 100%);
+  border: 2.5px solid var(--border-comic);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 1rem 0.6rem 1rem;
+  text-align: center;
+  overflow: clip; /* flat element: keeps decoration inside the rounded card */
+}
+.pcl-orbit-head { position: relative; z-index: 4; }
+.pcl-orbit-title {
+  margin: 0.45rem 0 0;
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+/* soft background clouds and sparkles (flat, behind everything) */
+.pcl-orbit-deco { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.pcl-orbit-puff {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 50%;
+}
+.pcl-orbit-puff::before, .pcl-orbit-puff::after {
+  content: "";
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+.pcl-orbit-puff-a { width: 150px; height: 46px; left: 4%; top: 40%; }
+.pcl-orbit-puff-a::before { width: 70px; height: 70px; left: 22px; top: -34px; }
+.pcl-orbit-puff-a::after  { width: 50px; height: 50px; left: 76px; top: -22px; }
+.pcl-orbit-puff-b { width: 130px; height: 40px; right: 5%; top: 30%; }
+.pcl-orbit-puff-b::before { width: 60px; height: 60px; left: 18px; top: -30px; }
+.pcl-orbit-puff-b::after  { width: 44px; height: 44px; left: 66px; top: -18px; }
+.pcl-orbit-puff-c { width: 170px; height: 44px; left: 38%; bottom: 9%; opacity: 0.6; }
+.pcl-orbit-puff-c::before { width: 66px; height: 66px; left: 30px; top: -32px; }
+.pcl-orbit-puff-c::after  { width: 48px; height: 48px; left: 90px; top: -20px; }
+.pcl-orbit-spark {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #FFD86B;
+  clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%);
+}
+.pcl-orbit-spark-a { left: 9%; top: 22%; }
+.pcl-orbit-spark-b { right: 10%; top: 60%; width: 14px; height: 14px; background: #FFB3D1; }
+.pcl-orbit-spark-c { left: 22%; bottom: 14%; width: 12px; height: 12px; }
+.pcl-orbit-spark-d { right: 20%; top: 20%; width: 13px; height: 13px; background: #C9B8FF; }
+
+.pcl-orbit-scene {
+  position: relative;
+  z-index: 1;
+  height: calc(var(--scene-h) * var(--u));
+  margin-top: 0.1rem;
+}
+.pcl-orbit-stage {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: calc(var(--scene-w) * var(--u));
+  height: 100%;
+  margin-left: calc(var(--scene-w) * var(--u) / -2);
+}
+
+/* the 3D stage: perspective lives here; the stage itself stays flat */
+.pcl-orbit-stage {
+  perspective: calc(1100 * var(--u));
+  perspective-origin: 50% calc(var(--cy) * var(--u));
+  transform-style: preserve-3d;
+}
+.pcl-orbit-ring {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: pcl-orbit-spin var(--dur) linear infinite;
+}
+/* negative rotateX brings the near (+z) half DOWN and the far half UP */
+@keyframes pcl-orbit-spin {
+  from { transform: translateY(calc(var(--oy) * var(--u))) rotateX(calc(-1 * var(--tilt))) rotateY(0deg); }
+  to   { transform: translateY(calc(var(--oy) * var(--u))) rotateX(calc(-1 * var(--tilt))) rotateY(-360deg); }
+}
+.pcl-orbit-friend {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--cy) * var(--u));
+  width: calc(var(--fw) * var(--u));
+  height: calc(var(--fh) * var(--u));
+  margin-left: calc(var(--fw) * var(--u) / -2);
+  margin-top: calc(var(--fh) * var(--u) / -2);
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--i) * 51.4286deg)) translateZ(calc(var(--rx) * var(--u)));
+}
+.pcl-orbit-bill {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotateY(calc(var(--i) * -51.4286deg)) rotateX(var(--tilt));
+  animation: pcl-orbit-face var(--dur) linear infinite;
+}
+@keyframes pcl-orbit-face {
+  from { transform: rotateY(calc(var(--i) * -51.4286deg)) rotateX(var(--tilt)); }
+  to   { transform: rotateY(calc(var(--i) * -51.4286deg + 360deg)) rotateX(var(--tilt)); }
+}
+.pcl-orbit-bill picture { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.pcl-orbit-bill img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; }
+/* gentle softening while a friend is at the back: colour only, never opacity,
+   so every friend stays solid and nothing behind shows through (leaf element) */
+.pcl-orbit-bill img { animation: pcl-orbit-dim var(--dur) linear infinite; animation-delay: calc(var(--dur) * (0.5 - var(--i) / 7)); }
+@keyframes pcl-orbit-dim {
+  0%, 100% { filter: saturate(0.82) brightness(1.05); }
+  50%      { filter: none; }
+}
+
+/* wibbi, the star in the middle */
+.pcl-orbit-wibbi {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: calc((var(--cy) + var(--wy)) * var(--u));
+  width: calc(var(--ww) * var(--u));
+  margin-left: calc(var(--ww) * var(--u) / -2);
+  transform-style: preserve-3d;
+  transform: translateY(-50%);
+}
+.pcl-orbit-wibbi picture { display: block; }
+.pcl-orbit-wibbi img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: pcl-orbit-bob 4s ease-in-out infinite;
+}
+@keyframes pcl-orbit-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(calc(-9 * var(--u))); }
+}
+.pcl-orbit-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: calc(-46 * var(--u));
+  width: calc(var(--ww) * 0.9 * var(--u));
+  height: calc(34 * var(--u));
+  margin-left: calc(var(--ww) * 0.45 * var(--u) * -1);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(137, 89, 67, 0.24) 0%, rgba(137, 89, 67, 0.10) 50%, transparent 72%);
+}
+
+/* pause control (checkbox + label, no JavaScript) */
+.pcl-orbit-toggle {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.pcl-orbit-btn {
+  position: relative;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  padding: 0.3rem 0.9rem;
+  border: 2px solid var(--border-comic);
+  border-radius: var(--radius-pill);
+  background: var(--bg-cream);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--border-comic);
+  user-select: none;
+}
+.pcl-orbit-btn:hover { background: var(--pink-pill); }
+.pcl-orbit-ico {
+  width: 0.8em;
+  height: 0.85em;
+  border-left: 0.26em solid currentColor;
+  border-right: 0.26em solid currentColor;
+  box-sizing: border-box;
+}
+.pcl-orbit-lbl-play { display: none; }
+.pcl-orbit-toggle:checked ~ .pcl-orbit-card .pcl-orbit-ring,
+.pcl-orbit-toggle:checked ~ .pcl-orbit-card .pcl-orbit-bill,
+.pcl-orbit-toggle:checked ~ .pcl-orbit-card .pcl-orbit-bill img,
+.pcl-orbit-toggle:checked ~ .pcl-orbit-card .pcl-orbit-wibbi img { animation-play-state: paused; }
+.pcl-orbit-toggle:checked ~ .pcl-orbit-card .pcl-orbit-lbl-pause { display: none; }
+.pcl-orbit-toggle:checked ~ .pcl-orbit-card .pcl-orbit-lbl-play { display: inline; }
+.pcl-orbit-toggle:checked ~ .pcl-orbit-card .pcl-orbit-ico {
+  border: 0;
+  width: 0;
+  height: 0;
+  border-left: 0.75em solid currentColor;
+  border-top: 0.45em solid transparent;
+  border-bottom: 0.45em solid transparent;
+}
+.pcl-orbit-toggle:focus-visible ~ .pcl-orbit-card .pcl-orbit-btn {
+  outline: 3px solid #895943;
+  outline-offset: 2px;
+}
+
+/* narrow cards on a wide screen (strip pages sit in a 680px column): scale to the card */
+@container (max-width: 939px) {
+  .pcl-orbit-card { --u: calc(100cqw / 940); }
+}
+
+/* phone: scale the whole scene down with the card width */
+@media (max-width: 699px) {
+  .pcl-orbit { --scene-w: 372; --scene-h: 272; --cy: 134; --fw: 72; --fh: 72; --rx: 142; --ww: 164; --wy: -22; --tilt: 14deg; }
+  .pcl-orbit-back, .pcl-orbit-fore, .pcl-orbit-stage { perspective: calc(640 * var(--u)); }
+  .pcl-orbit-title { font-size: 1.1rem; }
+}
+@media (max-width: 359px) {
+  .pcl-orbit-title { font-size: 0.84rem; white-space: nowrap; }
+  .pcl-orbit-puff-a, .pcl-orbit-puff-b { transform: scale(0.7); }
+  .pcl-orbit-puff-c { display: none; }
+}
+@media (max-width: 699px) {
+  .pcl-orbit-card { --u: min(0.92px, calc(100cqw / 372)); }
+  .pcl-orbit-puff-a { left: -2%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pcl-orbit-ring, .pcl-orbit-bill, .pcl-orbit-bill img, .pcl-orbit-wibbi img { animation: none; }
+  .pcl-orbit-ring { transform: translateY(calc(var(--oy) * var(--u))) rotateX(calc(-1 * var(--tilt))) rotateY(-18deg); }
+  .pcl-orbit-bill { transform: rotateY(calc(var(--i) * -51.4286deg + 18deg)) rotateX(var(--tilt)); }
+  .pcl-orbit-bill img { filter: none; }
+  .pcl-orbit-btn, .pcl-orbit-toggle { display: none; }
 }
