@@ -1434,3 +1434,27 @@ main#main > .hero:first-child {
   .pcl-orbit-bill img { filter: none; }
   .pcl-orbit-btn, .pcl-orbit-toggle { display: none; }
 }
+
+/* ---- 3D banner depth fix: site.js places the friends itself (flat 2D transforms +
+   explicit z-index from true depth), so no browser has to sort preserve-3d layers.
+   These rules only apply once site.js has taken over (class pcl-orbit-js); without
+   JavaScript the original CSS orbit above is unchanged. ---- */
+.pcl-orbit.pcl-orbit-js .pcl-orbit-ring,
+.pcl-orbit.pcl-orbit-js .pcl-orbit-friend,
+.pcl-orbit.pcl-orbit-js .pcl-orbit-bill {
+  transform-style: flat;
+}
+.pcl-orbit.pcl-orbit-js .pcl-orbit-ring {
+  animation: none;
+  transform: none;
+}
+.pcl-orbit.pcl-orbit-js .pcl-orbit-friend {
+  transform: none;
+}
+.pcl-orbit.pcl-orbit-js .pcl-orbit-bill {
+  animation: none;
+  transform: none;
+}
+.pcl-orbit.pcl-orbit-js .pcl-orbit-bill img {
+  animation: none;
+}
