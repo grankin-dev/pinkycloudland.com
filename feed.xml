@@ -6,8 +6,16 @@
     <description>Welcome to Pinky Cloud Land: cosy 4-panel kawaii comic strips from Wibbi the pink cloud and soft everyday joy.</description>
     <language>en-gb</language>
     <copyright>Copyright Pinky Cloud Land 2026</copyright>
-    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://pinkycloudland.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>strip #17: five more minutes</title>
+      <link>https://pinkycloudland.com/strips/17/</link>
+      <guid isPermaLink="true">https://pinkycloudland.com/strips/17/</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>oh no, wibbi's sandwich fell on the floor... or did it?? wibbi thinks the little sandwich just wanted to lie down for a bit!! so they tuck in right beside it. five more minutes, little sandwich. © pinky cloud land</description>
+      <enclosure url="https://pinkycloudland.com/assets/strips/strip-17.jpg" length="240437" type="image/jpeg"/>
+    </item>
     <item>
       <title>strip #16: fairy lights party</title>
       <link>https://pinkycloudland.com/strips/16/</link>
