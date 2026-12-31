@@ -2,15 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://pinkycloudland.com/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://pinkycloudland.com/hi/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://pinkycloudland.com/strips/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://pinkycloudland.com/strips/1/</loc>
@@ -81,6 +81,10 @@
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
+    <loc>https://pinkycloudland.com/strips/18/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
     <loc>https://pinkycloudland.com/privacy.html</loc>
     <lastmod>2026-12-19</lastmod>
   </url>
@@ -98,7 +102,7 @@
   </url>
   <url>
     <loc>https://pinkycloudland.com/characters/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
